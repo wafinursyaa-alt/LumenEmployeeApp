@@ -52,21 +52,36 @@ class EmployeeController extends Controller
         return Web::redirect('/employees');
     }
 
-    /** GET /employees: daftar karyawan (list table). */
+    /** GET /employees: daftar karyawan dari JSONPlaceholder. */
     public function index()
     {
-        $error = null;
-        $rows  = [];
-        try {
-            $rows = $this->api()->all();
-        } catch (ApiException $e) {
-            $error = $e->getMessage();
+        $url = 'https://jsonplaceholder.typicode.com/users';
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        $response = curl_exec($ch);
+        $curlError = curl_error($ch);
+        curl_close($ch);
+
+        $users = $response ? json_decode($response, true) : [];
+        $rows = [];
+
+        if (is_array($users)) {
+            foreach ($users as $u) {
+                $rows[] = [
+                    'id'     => $u['id'],
+                    'name'   => $u['name'],
+                    // JSONPlaceholder tidak punya salary & age, diisi nilai simulasi dari id
+                    'salary' => (string) ($u['id'] * 150000),
+                    'age'    => (string) (22 + $u['id']),
+                ];
+            }
         }
 
         return view('employees/index', [
             'rows'   => $rows,
-            'error'  => $error,
-            'driver' => EmployeeApiFactory::driver(),
+            'driver' => 'jsonplaceholder',
+            'error'  => $curlError ?: null,
         ]);
     }
 
@@ -74,7 +89,7 @@ class EmployeeController extends Controller
     public function create()
     {
         return view('employees/create', [
-            'old' => ['name' => '', 'salary' => '', 'age' => ''],
+            'old'    => ['name' => '', 'salary' => '', 'age' => ''],
             'errors' => [],
             'error'  => null,
         ]);
