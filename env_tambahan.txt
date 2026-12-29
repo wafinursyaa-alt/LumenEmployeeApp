@@ -1,0 +1,10 @@
+# Tambahkan di akhir file .env DAN .env.example (project Lumen)
+
+# Sumber data: restapiexample (Dummy API) atau local (file JSON, kalau API mati)
+API_DRIVER=restapiexample
+API_BASE=http://dummy.restapiexample.com/api/v1
+API_SSL_VERIFY=true
+
+# Akun untuk form login
+LOGIN_USERNAME=admin
+LOGIN_PASSWORD=admin123

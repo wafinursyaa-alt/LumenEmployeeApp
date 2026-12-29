@@ -1,0 +1,17 @@
+Buka bootstrap/app.php lalu tempelkan blok ini SEBELUM baris:
+    $app->router->group([
+
+------------------------------------------------------------
+$app->middleware([
+    App\Http\Middleware\StartSession::class,
+]);
+
+$app->routeMiddleware([
+    'auth.session' => App\Http\Middleware\AuthSession::class,
+]);
+------------------------------------------------------------
+
+Kalau di file itu sudah ada blok "$app->middleware([ ... ]);" atau
+"$app->routeMiddleware([ ... ]);" yang aktif (tanpa //), jangan buat blok
+kedua. Tambahkan saja barisnya ke dalam blok yang sudah ada.
+Blok yang masih diawali // (komentar bawaan) boleh dihapus atau dibiarkan.
