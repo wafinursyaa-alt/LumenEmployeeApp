@@ -5,37 +5,45 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo Web::e(isset($title) ? $title : 'CRUD Karyawan') ?></title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+    
     <style>
         body {
             background-color: #f4f7f6;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif !important;
             color: #2d3748;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5, h6, .navbar-brand, .btn, .table, input, button {
+            font-family: 'Poppins', sans-serif !important;
         }
         /* Ubah warna Navbar atas */
         .navbar.bg-dark {
             background: linear-gradient(135deg, #1e3a8a, #2563eb) !important;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
         }
         .navbar-brand {
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
         }
         /* Percantik Tabel */
         .table {
             background-color: #ffffff;
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         }
         .table thead th {
             background-color: #1e3a8a !important;
             color: #ffffff !important;
+            font-weight: 500;
             border: none;
         }
-        /* Tombol lebih membulat */
+        /* Tombol lebih membulat dan lembut */
+        .table td, .table th { vertical-align: middle; white-space: nowrap; }
         .btn {
-            border-radius: 6px;
+            border-radius: 8px;
             font-weight: 500;
         }
     </style>
